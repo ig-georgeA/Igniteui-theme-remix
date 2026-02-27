@@ -1,0 +1,112 @@
+[
+  {
+    "Message": "Submit or reset type button outside of a form. Interaction is not generated! Current component id 'b79de037-8882-41d8-a8c3-8968e20bd1fe', view id '5f1bf0a6-6002-4c0f-a430-ce4aa4e96ff2'",
+    "Level": "Warning",
+    "Reason": "Unspecified",
+    "Category": "Form",
+    "Context": {
+      "ComponentId": "b79de037-8882-41d8-a8c3-8968e20bd1fe",
+      "ViewId": "5f1bf0a6-6002-4c0f-a430-ce4aa4e96ff2"
+    },
+    "UTCTimestamp": "2026-02-27T18:56:03.7283158Z"
+  },
+  {
+    "Message": "Submit or reset type button outside of a form. Interaction is not generated! Current component id '2e3b55a2-1749-46b5-89ef-98e1a33b47ab', view id '5f1bf0a6-6002-4c0f-a430-ce4aa4e96ff2'",
+    "Level": "Warning",
+    "Reason": "Unspecified",
+    "Category": "Form",
+    "Context": {
+      "ComponentId": "2e3b55a2-1749-46b5-89ef-98e1a33b47ab",
+      "ViewId": "5f1bf0a6-6002-4c0f-a430-ce4aa4e96ff2"
+    },
+    "UTCTimestamp": "2026-02-27T18:56:03.7285712Z"
+  },
+  {
+    "Message": "Submit or reset type button outside of a form. Interaction is not generated! Current component id 'e7aac4df-e7d0-484a-baa4-c49c87a9eab4', view id '5f1bf0a6-6002-4c0f-a430-ce4aa4e96ff2'",
+    "Level": "Warning",
+    "Reason": "Unspecified",
+    "Category": "Form",
+    "Context": {
+      "ComponentId": "e7aac4df-e7d0-484a-baa4-c49c87a9eab4",
+      "ViewId": "5f1bf0a6-6002-4c0f-a430-ce4aa4e96ff2"
+    },
+    "UTCTimestamp": "2026-02-27T18:56:03.7306317Z"
+  },
+  {
+    "Message": "Submit or reset type button outside of a form. Interaction is not generated! Current component id '0bec8a3e-95af-451d-b086-c9be6e1b392e', view id '5f1bf0a6-6002-4c0f-a430-ce4aa4e96ff2'",
+    "Level": "Warning",
+    "Reason": "Unspecified",
+    "Category": "Form",
+    "Context": {
+      "ComponentId": "0bec8a3e-95af-451d-b086-c9be6e1b392e",
+      "ViewId": "5f1bf0a6-6002-4c0f-a430-ce4aa4e96ff2"
+    },
+    "UTCTimestamp": "2026-02-27T18:56:03.7308859Z"
+  },
+  {
+    "Message": "Component with id '88fd434d-33f7-476e-ae46-3fa5df3d91b9', has conditional dependency against property 'ngModel' which was not found. Dependency not generated.",
+    "Level": "Error",
+    "Reason": "NotFound",
+    "Category": "Component",
+    "Context": {
+      "ComponentId": "88fd434d-33f7-476e-ae46-3fa5df3d91b9",
+      "ViewId": "5f1bf0a6-6002-4c0f-a430-ce4aa4e96ff2"
+    },
+    "UTCTimestamp": "2026-02-27T18:56:04.2510014Z"
+  },
+  {
+    "Message": "Component with id 'e773e82d-4d94-462f-aac3-c25d6822383e', has conditional dependency against property 'ngModel' which was not found. Dependency not generated.",
+    "Level": "Error",
+    "Reason": "NotFound",
+    "Category": "Component",
+    "Context": {
+      "ComponentId": "e773e82d-4d94-462f-aac3-c25d6822383e",
+      "ViewId": "5f1bf0a6-6002-4c0f-a430-ce4aa4e96ff2"
+    },
+    "UTCTimestamp": "2026-02-27T18:56:04.256354Z"
+  },
+  {
+    "Message": "Library with id '' was not found.",
+    "Level": "Error",
+    "Reason": "NotFound",
+    "Category": "Component",
+    "Context": {
+      "ComponentId": null,
+      "ViewId": null
+    },
+    "UTCTimestamp": "2026-02-27T18:56:04.2578732Z"
+  },
+  {
+    "Message": "Missing definition id!",
+    "Level": "Error",
+    "Reason": "NotFound",
+    "Category": "Component",
+    "Context": {
+      "ComponentId": null,
+      "ViewId": null
+    },
+    "UTCTimestamp": "2026-02-27T18:56:04.2578756Z"
+  },
+  {
+    "Message": "Library with id '' was not found.",
+    "Level": "Error",
+    "Reason": "NotFound",
+    "Category": "Component",
+    "Context": {
+      "ComponentId": null,
+      "ViewId": null
+    },
+    "UTCTimestamp": "2026-02-27T18:56:04.2579302Z"
+  },
+  {
+    "Message": "Missing definition id!",
+    "Level": "Error",
+    "Reason": "NotFound",
+    "Category": "Component",
+    "Context": {
+      "ComponentId": null,
+      "ViewId": null
+    },
+    "UTCTimestamp": "2026-02-27T18:56:04.2579309Z"
+  }
+]
