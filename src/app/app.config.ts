@@ -1,6 +1,7 @@
 import { ApplicationConfig, EnvironmentProviders, ErrorHandler, Provider, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
 import { BrowserModule, HammerModule } from '@angular/platform-browser';
 import { provideAnimations } from '@angular/platform-browser/animations';
+import { provideHttpClient } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 
 import { environment } from '../environments/environment';
@@ -14,7 +15,8 @@ const providers: (EnvironmentProviders | Provider)[] = [
   provideZoneChangeDetection({ eventCoalescing: true }),
   provideRouter(routes),
   importProvidersFrom(BrowserModule, HammerModule),
-  provideAnimations()
+  provideAnimations(),
+  provideHttpClient()
 ];
 
 if (environment.production) {

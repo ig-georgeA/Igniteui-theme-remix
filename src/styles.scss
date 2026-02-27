@@ -9,6 +9,21 @@
 @include typography($font-family: "Open Sans", $type-scale: $fluent-type-scale);
 @include theme($palette: $light-fluent-word-palette, $schema: $light-fluent-schema);
 
+// Dark mode: applies to entire app (Fluent Dark)
+:root.dark-mode {
+  @include theme($palette: $dark-fluent-word-palette, $schema: $dark-fluent-schema);
+}
+
+// Preview scope theme classes — toggled on the preview container
+.preview-material-light  { @include theme($palette: $light-material-palette,  $schema: $light-material-schema);  }
+.preview-material-dark   { @include theme($palette: $dark-material-palette,   $schema: $dark-material-schema);   }
+.preview-fluent-light    { @include theme($palette: $light-fluent-word-palette,$schema: $light-fluent-schema);    }
+.preview-fluent-dark     { @include theme($palette: $dark-fluent-word-palette, $schema: $dark-fluent-schema);     }
+.preview-bootstrap-light { @include theme($palette: $light-bootstrap-palette, $schema: $light-bootstrap-schema); }
+.preview-bootstrap-dark  { @include theme($palette: $dark-bootstrap-palette,  $schema: $dark-bootstrap-schema);  }
+.preview-indigo-light    { @include theme($palette: $light-indigo-palette,    $schema: $light-indigo-schema);    }
+.preview-indigo-dark     { @include theme($palette: $dark-indigo-palette,     $schema: $dark-indigo-schema);     }
+
 body {
   background: var(--ig-surface-500);
   color: var(--ig-surface-500-contrast);
