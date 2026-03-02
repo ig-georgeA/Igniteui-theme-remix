@@ -19,6 +19,7 @@ const SHADE_MULTIPLIERS: Record<string, { s: number; l: number }> = {
 interface ThemeDefaults {
   primary: string;
   secondary: string;
+  gray: string;
   surface: string;
   success: string;
   warn: string;
@@ -27,14 +28,14 @@ interface ThemeDefaults {
 }
 
 const THEME_DEFAULTS: Record<string, ThemeDefaults> = {
-  'material-light':  { primary: '#0099ff', secondary: '#df1b74', surface: '#ffffff', success: '#4eb862', warn: '#faa419', error: '#ff134a', info: '#1377d5' },
-  'material-dark':   { primary: '#0099ff', secondary: '#df1b74', surface: '#222222', success: '#4eb862', warn: '#faa419', error: '#ff134a', info: '#1377d5' },
-  'fluent-light':    { primary: '#0078d4', secondary: '#2b88d8', surface: '#ffffff', success: '#107c10', warn: '#797673', error: '#a80000', info: '#1377d5' },
-  'fluent-dark':     { primary: '#0078d4', secondary: '#2b88d8', surface: '#1b1b1b', success: '#107c10', warn: '#797673', error: '#a80000', info: '#1377d5' },
-  'bootstrap-light': { primary: '#0d6efd', secondary: '#6c757d', surface: '#f8f9fa', success: '#198754', warn: '#ffc107', error: '#dc3545', info: '#0dcaf0' },
-  'bootstrap-dark':  { primary: '#0d6efd', secondary: '#6c757d', surface: '#212529', success: '#198754', warn: '#ffc107', error: '#dc3545', info: '#0dcaf0' },
-  'indigo-light':    { primary: '#3f51b5', secondary: '#3f51b5', surface: '#f8f8fa', success: '#689f38', warn: '#f56b1d', error: '#cf1a2b', info: '#9c27b0' },
-  'indigo-dark':     { primary: '#3f51b5', secondary: '#3f51b5', surface: '#1e1f24', success: '#689f38', warn: '#f56b1d', error: '#cf1a2b', info: '#9c27b0' },
+  'material-light':  { primary: '#0099ff', secondary: '#df1b74', gray: '#9e9e9e', surface: '#ffffff', success: '#4eb862', warn: '#faa419', error: '#ff134a', info: '#1377d5' },
+  'material-dark':   { primary: '#0099ff', secondary: '#df1b74', gray: '#bcbcbc', surface: '#222222', success: '#4eb862', warn: '#faa419', error: '#ff134a', info: '#1377d5' },
+  'fluent-light':    { primary: '#0078d4', secondary: '#2b88d8', gray: '#9e9e9e', surface: '#ffffff', success: '#107c10', warn: '#797673', error: '#a80000', info: '#1377d5' },
+  'fluent-dark':     { primary: '#0078d4', secondary: '#2b88d8', gray: '#bcbcbc', surface: '#1b1b1b', success: '#107c10', warn: '#797673', error: '#a80000', info: '#1377d5' },
+  'bootstrap-light': { primary: '#0d6efd', secondary: '#6c757d', gray: '#949ea9', surface: '#f8f9fa', success: '#198754', warn: '#ffc107', error: '#dc3545', info: '#0dcaf0' },
+  'bootstrap-dark':  { primary: '#0d6efd', secondary: '#6c757d', gray: '#b6bdc4', surface: '#212529', success: '#198754', warn: '#ffc107', error: '#dc3545', info: '#0dcaf0' },
+  'indigo-light':    { primary: '#3f51b5', secondary: '#3f51b5', gray: '#9a9da2', surface: '#f8f8fa', success: '#689f38', warn: '#f56b1d', error: '#cf1a2b', info: '#9c27b0' },
+  'indigo-dark':     { primary: '#3f51b5', secondary: '#3f51b5', gray: '#c3c4c7', surface: '#1e1f24', success: '#689f38', warn: '#f56b1d', error: '#cf1a2b', info: '#9c27b0' },
 };
 
 const MATERIAL_DEFAULTS = THEME_DEFAULTS['material-light'];
@@ -50,6 +51,8 @@ export class ThemeService {
     font: 'Open Sans',
     ...MATERIAL_DEFAULTS,
   });
+
+
 
   getDefaultsForTheme(baseTheme: BaseTheme, mode: ThemeMode): ThemeDefaults {
     return THEME_DEFAULTS[`${baseTheme}-${mode}`] ?? MATERIAL_DEFAULTS;
@@ -88,6 +91,7 @@ export class ThemeService {
     const colorVars: Record<string, string> = {
       '--ig-primary-500': s.primary,
       '--ig-secondary-500': s.secondary,
+      '--ig-gray-500': s.gray,
       '--ig-success-500': s.success,
       '--ig-warn-500': s.warn,
       '--ig-error-500': s.error,
@@ -111,7 +115,7 @@ export class ThemeService {
     }
 
     if (s.font) {
-      el.style.setProperty('font-family', `"${s.font}", sans-serif`);
+      el.style.setProperty('--ig-font-family', `"${s.font}", sans-serif`);
     }
   }
 
@@ -164,6 +168,7 @@ export class ThemeService {
 $custom-palette: palette(
   $primary: ${s.primary},
   $secondary: ${s.secondary},
+  $gray: ${s.gray},
   $surface: ${s.surface},
   $success: ${s.success},
   $warn: ${s.warn},
@@ -193,8 +198,9 @@ $custom-palette: palette(
 
     const primaryPalette = this.generateColorPalette(s.primary, 'primary');
     const secondaryPalette = this.generateColorPalette(s.secondary, 'secondary');
+    const grayPalette = this.generateColorPalette(s.gray, 'gray');
 
-    const paletteVars = [...primaryPalette, ...secondaryPalette]
+    const paletteVars = [...primaryPalette, ...secondaryPalette, ...grayPalette]
       .map(p => `  ${p.cssVar}: ${p.hex};`)
       .join('\n');
 

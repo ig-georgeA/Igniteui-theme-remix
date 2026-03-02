@@ -1,4 +1,6 @@
 import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, OnInit, ViewChild, computed, effect, inject } from '@angular/core';
+import { IgxDatePickerComponent } from '@infragistics/igniteui-angular';
+import { IgxSimpleComboComponent } from '@infragistics/igniteui-angular/simple-combo';
 import { NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -12,12 +14,13 @@ import {
   IgxCheckboxComponent,
   IgxIconButtonDirective,
   IgxIconComponent,
+  IgxInputGroupType,
   IgxRadioComponent,
   IgxRadioGroupDirective,
   IgxSwitchComponent,
 } from '@infragistics/igniteui-angular';
 import { IGX_TOOLTIP_DIRECTIVES } from '@infragistics/igniteui-angular/directives';
-import { BaseTheme, GoogleFont, PaletteShade, ThemeMode, ThemeRadius, ThemeSize, ThemeShadow } from '../models/theme.models';
+import { BaseTheme, GoogleFont, ThemeMode, ThemeRadius, ThemeSize, ThemeShadow } from '../models/theme.models';
 import { GoogleFontsService } from '../services/google-fonts.service';
 import { ThemeService } from '../services/theme.service';
 
@@ -45,6 +48,8 @@ import { ThemeService } from '../services/theme.service';
 })
 export class ThemeWindowComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('previewContainer') previewContainerRef!: ElementRef<HTMLElement>;
+  @ViewChild('previewCombo') previewComboRef?: IgxSimpleComboComponent;
+  @ViewChild('previewDatePicker') previewDatePickerRef?: IgxDatePickerComponent;
 
   themeService = inject(ThemeService);
   googleFontsService = inject(GoogleFontsService);
@@ -66,10 +71,11 @@ export class ThemeWindowComponent implements OnInit, AfterViewInit, OnDestroy {
     return `preview-${s.baseTheme}-${s.mode}`;
   });
 
-  // Input type for preview pane — adapts to selected base theme
-  previewInputType = computed(() => {
-    return this.themeService.state().baseTheme === 'material' ? 'line' : 'box';
-  });
+  // Input type for preview pane — always box so the gray-fill applies; theme CSS controls visual differences
+  previewInputType = computed((): IgxInputGroupType => 'box');
+
+  // Input theme for preview pane — matches selected base theme so structure (label placement, borders) is correct
+  previewInputTheme = computed((): BaseTheme => this.themeService.state().baseTheme);
 
   // Palette shades for display
   primaryShades = computed(() =>
@@ -78,6 +84,10 @@ export class ThemeWindowComponent implements OnInit, AfterViewInit, OnDestroy {
 
   secondaryShades = computed(() =>
     this.themeService.generateColorPalette(this.themeService.state().secondary, 'secondary')
+  );
+
+  grayShades = computed(() =>
+    this.themeService.generateColorPalette(this.themeService.state().gray, 'gray')
   );
 
   // Selected theme label for preview header
@@ -96,6 +106,7 @@ export class ThemeWindowComponent implements OnInit, AfterViewInit, OnDestroy {
     const changed = new Set<string>();
     if (s.primary !== defaults.primary) changed.add('primary');
     if (s.secondary !== defaults.secondary) changed.add('secondary');
+    if (s.gray !== defaults.gray) changed.add('gray');
     if (s.success !== defaults.success) changed.add('success');
     if (s.warn !== defaults.warn) changed.add('warn');
     if (s.error !== defaults.error) changed.add('error');
@@ -111,7 +122,14 @@ export class ThemeWindowComponent implements OnInit, AfterViewInit, OnDestroy {
   state = this.themeService.state;
 
   private applyEffect = effect(() => {
-    const _ = this.themeService.state();
+    const state = this.themeService.state();
+    // Set theme on combo/date-picker internal input groups (they don't forward [theme] themselves)
+    if (this.previewComboRef?.inputGroup) {
+      this.previewComboRef.inputGroup.theme = state.baseTheme as any;
+    }
+    if ((this.previewDatePickerRef as any)?.inputGroup) {
+      (this.previewDatePickerRef as any).inputGroup.theme = state.baseTheme as any;
+    }
     this.zone.runOutsideAngular(() => {
       requestAnimationFrame(() => {
         if (this.previewContainerRef?.nativeElement) {
@@ -164,7 +182,7 @@ export class ThemeWindowComponent implements OnInit, AfterViewInit, OnDestroy {
     this.themeService.updateState({ shadow: current === shadow ? 'elevated' : shadow });
   }
 
-  onColorChange(key: 'primary' | 'secondary' | 'success' | 'warn' | 'error' | 'info' | 'surface', value: string): void {
+  onColorChange(key: 'primary' | 'secondary' | 'gray' | 'success' | 'warn' | 'error' | 'info' | 'surface', value: string): void {
     const v = value.trim();
     const normalized = v.startsWith('#') ? v : `#${v}`;
     if (/^#[0-9a-fA-F]{6}$/.test(normalized)) {
@@ -176,7 +194,7 @@ export class ThemeWindowComponent implements OnInit, AfterViewInit, OnDestroy {
     pickerEl.click();
   }
 
-  resetColor(key: 'primary' | 'secondary' | 'success' | 'warn' | 'error' | 'info' | 'surface'): void {
+  resetColor(key: 'primary' | 'secondary' | 'gray' | 'success' | 'warn' | 'error' | 'info' | 'surface'): void {
     this.themeService.resetColor(key);
   }
 
@@ -199,11 +217,11 @@ export class ThemeWindowComponent implements OnInit, AfterViewInit, OnDestroy {
     this.visibleFonts = this.googleFontsService.filterFonts(event.searchText);
   }
 
-  onFontSelect(event: { added: GoogleFont[] }): void {
-    const font = event.added?.[0];
-    if (font) {
-      this.googleFontsService.loadFont(font.family);
-      this.themeService.updateState({ font: font.family });
+  onFontSelect(event: { newValue: string }): void {
+    const fontName = event.newValue;
+    if (fontName) {
+      this.googleFontsService.loadFont(fontName);
+      this.themeService.updateState({ font: fontName });
     }
   }
 

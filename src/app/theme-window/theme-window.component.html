@@ -110,7 +110,9 @@
               <igx-simple-combo
                 [data]="visibleFonts"
                 [disableFiltering]="true"
-                displayKey="family"
+                [displayKey]="'family'"
+                [valueKey]="'family'"
+                [ngModel]="state().font"
                 (searchInputUpdate)="onFontSearch($any($event))"
                 (selectionChanging)="onFontSelect($any($event))"
                 class="single-select-combo">
@@ -157,8 +159,11 @@
                       <div class="palette-swatch"
                            [class.is-500]="shade.shade === '500'"
                            [style.background-color]="shade.hex"
-                           [attr.data-tip-var]="shade.cssVar"
-                           [attr.data-tip-hex]="shade.hex">
+                           [igxTooltipTarget]="tip">
+                        <div #tip="tooltip" igxTooltip class="swatch-tooltip">
+                          <span>{{ shade.cssVar }}</span>
+                          <span>{{ shade.hex }}</span>
+                        </div>
                       </div>
                     }
                   </div>
@@ -194,8 +199,51 @@
                       <div class="palette-swatch"
                            [class.is-500]="shade.shade === '500'"
                            [style.background-color]="shade.hex"
-                           [attr.data-tip-var]="shade.cssVar"
-                           [attr.data-tip-hex]="shade.hex">
+                           [igxTooltipTarget]="tip">
+                        <div #tip="tooltip" igxTooltip class="swatch-tooltip">
+                          <span>{{ shade.cssVar }}</span>
+                          <span>{{ shade.hex }}</span>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+
+              <!-- Gray -->
+              <div class="column-layout color-field">
+                <div class="label-with-reset">
+                  <p class="ig-typography__body-2 text_1">Gray</p>
+                  <button igxIconButton="flat" class="reset-btn"
+                          [class.is-changed]="changedKeys().has('gray')"
+                          (click)="resetColor('gray')" title="Reset to default">
+                    <igx-icon>restart_alt</igx-icon>
+                  </button>
+                </div>
+                <div class="row-layout color-input-row">
+                  <igx-input-group type="box" class="input" (click)="openColorPicker(grayPicker)">
+                    <igx-prefix>
+                      <igx-icon class="color-swatch-icon" [style.color]="state().gray">square</igx-icon>
+                    </igx-prefix>
+                    <input type="text"
+                           [value]="state().gray"
+                           (change)="onColorChange('gray', $any($event.target).value)"
+                           igxInput />
+                  </igx-input-group>
+                  <input #grayPicker type="color"
+                         [value]="state().gray"
+                         (input)="onColorChange('gray', $any($event.target).value)"
+                         class="hidden-color-picker" />
+                  <div class="row-layout palette-swatches">
+                    @for (shade of grayShades(); track shade.shade) {
+                      <div class="palette-swatch"
+                           [class.is-500]="shade.shade === '500'"
+                           [style.background-color]="shade.hex"
+                           [igxTooltipTarget]="tip">
+                        <div #tip="tooltip" igxTooltip class="swatch-tooltip">
+                          <span>{{ shade.cssVar }}</span>
+                          <span>{{ shade.hex }}</span>
+                        </div>
                       </div>
                     }
                   </div>
@@ -396,7 +444,7 @@
         </igx-card>
 
         <div class="column-layout preview-form">
-          <igx-input-group [type]="previewInputType()" class="input-preview">
+          <igx-input-group [type]="previewInputType()" [theme]="previewInputTheme()" class="input-preview">
             <input type="email"
                    [(ngModel)]="previewEmail"
                    placeholder="Type here"
@@ -409,7 +457,7 @@
             }
           </igx-input-group>
 
-          <igx-simple-combo
+          <igx-simple-combo #previewCombo
             [data]="previewCountries"
             placeholder="Select"
             displayKey="name"
@@ -417,7 +465,7 @@
             <label igxLabel>Country</label>
           </igx-simple-combo>
 
-          <igx-date-picker class="date-picker">
+          <igx-date-picker #previewDatePicker [type]="previewInputType()" class="date-picker">
             <label igxLabel>Date</label>
           </igx-date-picker>
 

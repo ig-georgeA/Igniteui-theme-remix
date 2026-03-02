@@ -14,15 +14,41 @@
   @include theme($palette: $dark-fluent-word-palette, $schema: $dark-fluent-schema);
 }
 
-// Preview scope theme classes — toggled on the preview container
-.preview-material-light  { @include theme($palette: $light-material-palette,  $schema: $light-material-schema);  }
-.preview-material-dark   { @include theme($palette: $dark-material-palette,   $schema: $dark-material-schema);   }
-.preview-fluent-light    { @include theme($palette: $light-fluent-word-palette,$schema: $light-fluent-schema);    }
-.preview-fluent-dark     { @include theme($palette: $dark-fluent-word-palette, $schema: $dark-fluent-schema);     }
-.preview-bootstrap-light { @include theme($palette: $light-bootstrap-palette, $schema: $light-bootstrap-schema); }
-.preview-bootstrap-dark  { @include theme($palette: $dark-bootstrap-palette,  $schema: $dark-bootstrap-schema);  }
-.preview-indigo-light    { @include theme($palette: $light-indigo-palette,    $schema: $light-indigo-schema);    }
-.preview-indigo-dark     { @include theme($palette: $dark-indigo-palette,     $schema: $dark-indigo-schema);     }
+// Preview scope theme classes — toggled on the preview container.
+// typography() scopes the correct type-scale CSS vars to the preview pane.
+// --ig-font-family is then overridden at runtime by applyPreviewVars() with the user's chosen font.
+.preview-material-light {
+  @include typography($font-family: "Open Sans", $type-scale: $material-type-scale);
+  @include theme($palette: $light-material-palette, $schema: $light-material-schema);
+}
+.preview-material-dark {
+  @include typography($font-family: "Open Sans", $type-scale: $material-type-scale);
+  @include theme($palette: $dark-material-palette, $schema: $dark-material-schema);
+}
+.preview-fluent-light {
+  @include typography($font-family: "Open Sans", $type-scale: $fluent-type-scale);
+  @include theme($palette: $light-fluent-word-palette, $schema: $light-fluent-schema);
+}
+.preview-fluent-dark {
+  @include typography($font-family: "Open Sans", $type-scale: $fluent-type-scale);
+  @include theme($palette: $dark-fluent-word-palette, $schema: $dark-fluent-schema);
+}
+.preview-bootstrap-light {
+  @include typography($font-family: "Open Sans", $type-scale: $bootstrap-type-scale);
+  @include theme($palette: $light-bootstrap-palette, $schema: $light-bootstrap-schema);
+}
+.preview-bootstrap-dark {
+  @include typography($font-family: "Open Sans", $type-scale: $bootstrap-type-scale);
+  @include theme($palette: $dark-bootstrap-palette, $schema: $dark-bootstrap-schema);
+}
+.preview-indigo-light {
+  @include typography($font-family: "Open Sans", $type-scale: $indigo-type-scale);
+  @include theme($palette: $light-indigo-palette, $schema: $light-indigo-schema);
+}
+.preview-indigo-dark {
+  @include typography($font-family: "Open Sans", $type-scale: $indigo-type-scale);
+  @include theme($palette: $dark-indigo-palette, $schema: $dark-indigo-schema);
+}
 
 body {
   background: var(--ig-surface-500);

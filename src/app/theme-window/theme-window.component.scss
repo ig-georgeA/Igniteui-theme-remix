@@ -189,7 +189,7 @@
   min-height: 50px;
   max-width: 420px;
   flex-shrink: 0;
-  background-color: var(--gray-100)
+  background-color: var(--ig-gray-100);
 }
 .preview-header {
   justify-content: flex-start;
@@ -387,52 +387,18 @@
     box-shadow: 0 0 0 2px var(--ig-gray-400);
   }
 
-  // CSS-only tooltip
-  &::after {
-    content: attr(data-tip-var) '\A' attr(data-tip-hex);
-    white-space: pre;
-    position: absolute;
-    bottom: calc(100% + 8px);
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--ig-gray-800);
-    color: #fff;
-    font-size: 10px;
-    line-height: 1.4;
-    padding: 4px 8px;
-    border-radius: 4px;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.15s ease;
-    z-index: 9999;
-    text-align: left;
-    font-family: 'Courier New', monospace;
-    min-width: 160px;
-  }
-
-  &::before {
-    content: '';
-    position: absolute;
-    bottom: calc(100% + 2px);
-    left: 50%;
-    transform: translateX(-50%);
-    border: 5px solid transparent;
-    border-top-color: var(--ig-gray-800);
-    opacity: 0;
-    transition: opacity 0.15s ease;
-    z-index: 9999;
-    pointer-events: none;
-  }
-
   &:hover {
     transform: scaleY(1.2);
     z-index: 1;
-
-    &::after,
-    &::before {
-      opacity: 1;
-    }
   }
+}
+
+.swatch-tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
 }
 
 // ===== Font preview in combo dropdown =====

@@ -13,6 +13,7 @@ export interface ThemeState {
   font: string;
   primary: string;
   secondary: string;
+  gray: string;
   success: string;
   warn: string;
   error: string;

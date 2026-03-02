@@ -69,6 +69,7 @@
     "@types/jasmine": "~5.1.4",
     "angular-eslint": "~21.0.1",
     "eslint": "~9.39.1",
+    "igniteui-theming": "^25.0.1",
     "jasmine-core": "~5.12.1",
     "karma": "~6.4.4",
     "karma-chrome-launcher": "~3.2.0",
