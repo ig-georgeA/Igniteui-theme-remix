@@ -1,6 +1,8 @@
 import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, OnInit, ViewChild, computed, effect, inject } from '@angular/core';
 import { IgxDatePickerComponent } from '@infragistics/igniteui-angular';
 import { IgxSimpleComboComponent } from '@infragistics/igniteui-angular/simple-combo';
+import { IgxAccordionComponent } from '@infragistics/igniteui-angular/accordion';
+import { IGX_EXPANSION_PANEL_DIRECTIVES } from '@infragistics/igniteui-angular/expansion-panel';
 import { NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -19,7 +21,6 @@ import {
   IgxRadioGroupDirective,
   IgxSwitchComponent,
 } from '@infragistics/igniteui-angular';
-import { IGX_TOOLTIP_DIRECTIVES } from '@infragistics/igniteui-angular/directives';
 import { BaseTheme, GoogleFont, ThemeMode, ThemeRadius, ThemeSize, ThemeShadow } from '../models/theme.models';
 import { GoogleFontsService } from '../services/google-fonts.service';
 import { ThemeService } from '../services/theme.service';
@@ -34,7 +35,6 @@ import { ThemeService } from '../services/theme.service';
     IGX_INPUT_GROUP_DIRECTIVES,
     IGX_DATE_PICKER_DIRECTIVES,
     IGX_CARD_DIRECTIVES,
-    IGX_TOOLTIP_DIRECTIVES,
     IgxButtonDirective,
     IgxIconButtonDirective,
     IgxIconComponent,
@@ -42,6 +42,8 @@ import { ThemeService } from '../services/theme.service';
     IgxCheckboxComponent,
     IgxRadioComponent,
     IgxRadioGroupDirective,
+    IgxAccordionComponent,
+    IGX_EXPANSION_PANEL_DIRECTIVES,
   ],
   templateUrl: './theme-window.component.html',
   styleUrls: ['./theme-window.component.scss'],
@@ -59,7 +61,7 @@ export class ThemeWindowComponent implements OnInit, AfterViewInit, OnDestroy {
   previewEmail = '';
   previewChecked = true;
   previewChecked1 = true;
-  previewRadioValue = '1';
+  previewRadioValue = 1;
   previewCountries = [{ name: 'United States' }, { name: 'United Kingdom' }, { name: 'Germany' }, { name: 'France' }, { name: 'Japan' }];
 
   // Visible fonts in dropdown
@@ -112,14 +114,26 @@ export class ThemeWindowComponent implements OnInit, AfterViewInit, OnDestroy {
     if (s.error !== defaults.error) changed.add('error');
     if (s.info !== defaults.info) changed.add('info');
     if (s.surface !== defaults.surface) changed.add('surface');
-    if (s.size !== 'medium') changed.add('size');
-    if (s.radius !== 'rounded') changed.add('radius');
-    if (s.shadow !== 'elevated') changed.add('shadow');
+    if (s.size !== null) changed.add('size');
+    if (s.radius !== null) changed.add('radius');
+    if (s.shadow !== null) changed.add('shadow');
     if (s.font !== 'Open Sans') changed.add('font');
     return changed;
   });
 
   state = this.themeService.state;
+
+  accordionSizeClass = computed(() => `preview-accordion--${this.themeService.state().size ?? 'medium'}`);
+
+  accordionTitleClass = computed(() => {
+    const size = this.themeService.state().size ?? 'medium';
+    return size === 'large' ? 'ig-typography__h6' : 'ig-typography__subtitle-1';
+  });
+
+  accordionDescClass = computed(() => {
+    const size = this.themeService.state().size ?? 'medium';
+    return size === 'large' ? 'ig-typography__subtitle-2' : 'ig-typography__body-2';
+  });
 
   private applyEffect = effect(() => {
     const state = this.themeService.state();
@@ -157,7 +171,10 @@ export class ThemeWindowComponent implements OnInit, AfterViewInit, OnDestroy {
   setBaseTheme(baseTheme: BaseTheme): void {
     const current = this.themeService.state();
     const defaults = this.themeService.getDefaultsForTheme(baseTheme, current.mode);
-    this.themeService.updateState({ baseTheme, ...defaults });
+    const resetOptions = current.baseTheme === baseTheme
+      ? { size: null, radius: null, shadow: null, font: 'Open Sans' }
+      : {};
+    this.themeService.updateState({ baseTheme, ...defaults, ...resetOptions });
   }
 
   setMode(mode: ThemeMode): void {
@@ -169,17 +186,17 @@ export class ThemeWindowComponent implements OnInit, AfterViewInit, OnDestroy {
 
   setSize(size: ThemeSize): void {
     const current = this.themeService.state().size;
-    this.themeService.updateState({ size: current === size ? 'medium' : size });
+    this.themeService.updateState({ size: current === size ? null : size });
   }
 
   setRadius(radius: ThemeRadius): void {
     const current = this.themeService.state().radius;
-    this.themeService.updateState({ radius: current === radius ? 'rounded' : radius });
+    this.themeService.updateState({ radius: current === radius ? null : radius });
   }
 
   setShadow(shadow: ThemeShadow): void {
     const current = this.themeService.state().shadow;
-    this.themeService.updateState({ shadow: current === shadow ? 'elevated' : shadow });
+    this.themeService.updateState({ shadow: current === shadow ? null : shadow });
   }
 
   onColorChange(key: 'primary' | 'secondary' | 'gray' | 'success' | 'warn' | 'error' | 'info' | 'surface', value: string): void {
@@ -200,9 +217,9 @@ export class ThemeWindowComponent implements OnInit, AfterViewInit, OnDestroy {
 
   resetOption(key: 'size' | 'radius' | 'shadow' | 'font'): void {
     const defaults: Record<string, any> = {
-      size: 'medium',
-      radius: 'rounded',
-      shadow: 'elevated',
+      size: null,
+      radius: null,
+      shadow: null,
       font: 'Open Sans',
     };
     this.themeService.updateState({ [key]: defaults[key] } as any);

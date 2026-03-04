@@ -7,9 +7,9 @@ export type ThemeShadow = 'elevated' | 'flat';
 export interface ThemeState {
   baseTheme: BaseTheme;
   mode: ThemeMode;
-  size: ThemeSize;
-  radius: ThemeRadius;
-  shadow: ThemeShadow;
+  size: ThemeSize | null;
+  radius: ThemeRadius | null;
+  shadow: ThemeShadow | null;
   font: string;
   primary: string;
   secondary: string;
@@ -25,6 +25,7 @@ export interface PaletteShade {
   shade: string;
   hex: string;
   cssVar: string;
+  contrastColor: string;
 }
 
 export interface GoogleFont {

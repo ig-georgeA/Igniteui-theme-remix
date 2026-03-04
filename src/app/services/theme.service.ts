@@ -45,9 +45,9 @@ export class ThemeService {
   state = signal<ThemeState>({
     baseTheme: 'material',
     mode: 'light',
-    size: 'medium',
-    radius: 'rounded',
-    shadow: 'elevated',
+    size: null,
+    radius: null,
+    shadow: null,
     font: 'Open Sans',
     ...MATERIAL_DEFAULTS,
   });
@@ -70,12 +70,13 @@ export class ThemeService {
 
   resetAll(): void {
     const s = this.state();
-    const defaults = this.getDefaultsForTheme(s.baseTheme, s.mode);
+    const defaults = this.getDefaultsForTheme(s.baseTheme, 'light');
     this.state.update(st => ({
       ...st,
-      size: 'medium',
-      radius: 'rounded',
-      shadow: 'elevated',
+      mode: 'light',
+      size: null,
+      radius: null,
+      shadow: null,
       font: 'Open Sans',
       ...defaults,
     }));
@@ -99,20 +100,23 @@ export class ThemeService {
       '--ig-surface-500': s.surface,
     };
 
-    const sizeMap: Record<string, string> = { small: '1', medium: '2', large: '3' };
-    const radiusMap: Record<string, string> = { square: '0', rounded: '0.5', circle: '1' };
-    const elevationMap: Record<string, string> = { elevated: '1', flat: '0' };
+    const sizeMap = { small: '1', medium: '2', large: '3' } as const;
+    const radiusMap = { square: '0', rounded: '0.5', circle: '1' } as const;
+    const elevationMap = { elevated: '1', flat: '0' } as const;
 
-    const allVars: Record<string, string> = {
-      ...colorVars,
-      '--ig-size': sizeMap[s.size],
-      '--ig-radius-factor': radiusMap[s.radius],
-      '--ig-elevation-factor': elevationMap[s.shadow],
-    };
-
-    for (const [prop, value] of Object.entries(allVars)) {
+    for (const [prop, value] of Object.entries(colorVars)) {
       el.style.setProperty(prop, value);
     }
+
+    // Only override when explicitly set; null = inherit from compiled theme CSS
+    if (s.size !== null) el.style.setProperty('--ig-size', sizeMap[s.size]);
+    else el.style.removeProperty('--ig-size');
+
+    if (s.radius !== null) el.style.setProperty('--ig-radius-factor', radiusMap[s.radius]);
+    else el.style.removeProperty('--ig-radius-factor');
+
+    if (s.shadow !== null) el.style.setProperty('--ig-elevation-factor', elevationMap[s.shadow]);
+    else el.style.removeProperty('--ig-elevation-factor');
 
     if (s.font) {
       el.style.setProperty('--ig-font-family', `"${s.font}", sans-serif`);
@@ -138,8 +142,20 @@ export class ThemeService {
         shade,
         hex: shadeHex,
         cssVar: `--ig-${colorName}-${shade}`,
+        contrastColor: this.wcagContrastColor(shadeHex),
       };
     });
+  }
+
+  // WCAG relative luminance — matches Ignite UI's Sass contrast-color() function.
+  // Returns #ffffff for dark backgrounds, #000000 for light ones.
+  private wcagContrastColor(hex: string): string {
+    const r = parseInt(hex.slice(1, 3), 16) / 255;
+    const g = parseInt(hex.slice(3, 5), 16) / 255;
+    const b = parseInt(hex.slice(5, 7), 16) / 255;
+    const lin = (c: number) => c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    const L = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+    return L > 0.179 ? '#000000' : '#ffffff';
   }
 
   generateScssContent(): string {
@@ -184,17 +200,15 @@ $custom-palette: palette(
 @include theme(
   $palette: $custom-palette,
   $schema: ${schema},
-  $roundness: ${s.radius === 'square' ? '0' : s.radius === 'circle' ? '1' : '0.5'},
-  $elevation: ${s.shadow === 'flat' ? 'false' : 'true'},
-);
+${s.radius !== null ? `  $roundness: ${s.radius === 'square' ? '0' : s.radius === 'circle' ? '1' : '0.5'},\n` : ''}${s.shadow !== null ? `  $elevation: ${s.shadow === 'flat' ? 'false' : 'true'},\n` : ''});
 `;
   }
 
   generateCssContent(): string {
     const s = this.state();
-    const sizeMap: Record<string, string> = { small: '1', medium: '2', large: '3' };
-    const radiusMap: Record<string, string> = { square: '0', rounded: '0.5', circle: '1' };
-    const elevationMap: Record<string, string> = { elevated: '1', flat: '0' };
+    const sizeMap = { small: '1', medium: '2', large: '3' } as const;
+    const radiusMap = { square: '0', rounded: '0.5', circle: '1' } as const;
+    const elevationMap = { elevated: '1', flat: '0' } as const;
 
     const primaryPalette = this.generateColorPalette(s.primary, 'primary');
     const secondaryPalette = this.generateColorPalette(s.secondary, 'secondary');
@@ -204,6 +218,12 @@ $custom-palette: palette(
       .map(p => `  ${p.cssVar}: ${p.hex};`)
       .join('\n');
 
+    const layoutVars = [
+      s.size   !== null ? `  --ig-size: ${sizeMap[s.size]};`            : null,
+      s.radius !== null ? `  --ig-radius-factor: ${radiusMap[s.radius]};` : null,
+      s.shadow !== null ? `  --ig-elevation-factor: ${elevationMap[s.shadow]};` : null,
+    ].filter(Boolean).join('\n');
+
     return `:root {
 ${paletteVars}
   --ig-success-500: ${s.success};
@@ -211,10 +231,7 @@ ${paletteVars}
   --ig-error-500: ${s.error};
   --ig-info-500: ${s.info};
   --ig-surface-500: ${s.surface};
-  --ig-size: ${sizeMap[s.size]};
-  --ig-radius-factor: ${radiusMap[s.radius]};
-  --ig-elevation-factor: ${elevationMap[s.shadow]};
-  font-family: "${s.font}", sans-serif;
+${layoutVars ? layoutVars + '\n' : ''}  font-family: "${s.font}", sans-serif;
 }
 `;
   }

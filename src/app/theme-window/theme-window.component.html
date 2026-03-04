@@ -12,19 +12,7 @@
 
           <!-- ===== Options Section ===== -->
           <div class="column-layout options">
-
-            <!-- Base Theme -->
-            <div class="column-layout field-group">
-              <p class="ig-typography__body-2 text">Base theme</p>
-              <igx-buttongroup class="button-group">
-                <button igxButton [selected]="state().baseTheme === 'material'" (click)="setBaseTheme('material')">Material</button>
-                <button igxButton [selected]="state().baseTheme === 'fluent'"   (click)="setBaseTheme('fluent')">Fluent</button>
-                <button igxButton [selected]="state().baseTheme === 'bootstrap'"(click)="setBaseTheme('bootstrap')">Bootstrap</button>
-                <button igxButton [selected]="state().baseTheme === 'indigo'"   (click)="setBaseTheme('indigo')">Indigo</button>
-              </igx-buttongroup>
-            </div>
-
-            <!-- Mode -->
+       <!-- Mode -->
             <div class="column-layout field-group">
               <p class="ig-typography__body-2 text">Mode</p>
               <igx-buttongroup class="button-group-mode">
@@ -36,6 +24,17 @@
                   <igx-icon>dark_mode</igx-icon>
                   <span>Dark</span>
                 </button>
+              </igx-buttongroup>
+            </div>
+
+            <!-- Base Theme -->
+            <div class="column-layout field-group">
+              <p class="ig-typography__body-2 text">Base theme</p>
+              <igx-buttongroup class="button-group">
+                <button igxButton [selected]="state().baseTheme === 'material'" (click)="setBaseTheme('material')">Material</button>
+                <button igxButton [selected]="state().baseTheme === 'fluent'"   (click)="setBaseTheme('fluent')">Fluent</button>
+                <button igxButton [selected]="state().baseTheme === 'bootstrap'"(click)="setBaseTheme('bootstrap')">Bootstrap</button>
+                <button igxButton [selected]="state().baseTheme === 'indigo'"   (click)="setBaseTheme('indigo')">Indigo</button>
               </igx-buttongroup>
             </div>
 
@@ -158,12 +157,8 @@
                     @for (shade of primaryShades(); track shade.shade) {
                       <div class="palette-swatch"
                            [class.is-500]="shade.shade === '500'"
-                           [style.background-color]="shade.hex"
-                           [igxTooltipTarget]="tip">
-                        <div #tip="tooltip" igxTooltip class="swatch-tooltip">
-                          <span>{{ shade.cssVar }}</span>
-                          <span>{{ shade.hex }}</span>
-                        </div>
+                           [style.background-color]="shade.hex">
+                        <span class="swatch-label" [style.color]="shade.contrastColor">{{ shade.shade }}</span>
                       </div>
                     }
                   </div>
@@ -198,12 +193,8 @@
                     @for (shade of secondaryShades(); track shade.shade) {
                       <div class="palette-swatch"
                            [class.is-500]="shade.shade === '500'"
-                           [style.background-color]="shade.hex"
-                           [igxTooltipTarget]="tip">
-                        <div #tip="tooltip" igxTooltip class="swatch-tooltip">
-                          <span>{{ shade.cssVar }}</span>
-                          <span>{{ shade.hex }}</span>
-                        </div>
+                           [style.background-color]="shade.hex">
+                        <span class="swatch-label" [style.color]="shade.contrastColor">{{ shade.shade }}</span>
                       </div>
                     }
                   </div>
@@ -238,12 +229,8 @@
                     @for (shade of grayShades(); track shade.shade) {
                       <div class="palette-swatch"
                            [class.is-500]="shade.shade === '500'"
-                           [style.background-color]="shade.hex"
-                           [igxTooltipTarget]="tip">
-                        <div #tip="tooltip" igxTooltip class="swatch-tooltip">
-                          <span>{{ shade.cssVar }}</span>
-                          <span>{{ shade.hex }}</span>
-                        </div>
+                           [style.background-color]="shade.hex">
+                        <span class="swatch-label" [style.color]="shade.contrastColor">{{ shade.shade }}</span>
                       </div>
                     }
                   </div>
@@ -477,6 +464,37 @@
             </igx-radio-group>
           </div>
         </div>
+
+        <igx-accordion class="preview-accordion" [ngClass]="accordionSizeClass()" [singleBranchExpand]="true">
+
+          <igx-expansion-panel>
+            <igx-expansion-panel-header iconPosition="right">
+              <igx-expansion-panel-title><span [class]="accordionTitleClass()">General Settings</span></igx-expansion-panel-title>
+            </igx-expansion-panel-header>
+            <igx-expansion-panel-body>
+              <p class="ig-typography__body-2 content">Adjust global settings that apply across the application.</p>
+            </igx-expansion-panel-body>
+          </igx-expansion-panel>
+
+          <igx-expansion-panel>
+            <igx-expansion-panel-header iconPosition="right">
+              <igx-expansion-panel-title><span [class]="accordionTitleClass()">Notifications</span></igx-expansion-panel-title>
+            </igx-expansion-panel-header>
+            <igx-expansion-panel-body>
+              <p class="ig-typography__body-2 content">Choose how and when you receive notifications.</p>
+            </igx-expansion-panel-body>
+          </igx-expansion-panel>
+
+          <igx-expansion-panel>
+            <igx-expansion-panel-header iconPosition="right">
+              <igx-expansion-panel-title><span [class]="accordionTitleClass()">Privacy &amp; Security</span></igx-expansion-panel-title>
+            </igx-expansion-panel-header>
+            <igx-expansion-panel-body>
+              <p class="ig-typography__body-2 content">Review your privacy settings and manage security options.</p>
+            </igx-expansion-panel-body>
+          </igx-expansion-panel>
+
+        </igx-accordion>
 
       </div><!-- /preview-content -->
     </div><!-- /right pane -->
