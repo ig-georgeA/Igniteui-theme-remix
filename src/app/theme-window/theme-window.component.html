@@ -1,261 +1,410 @@
-<div class="row-layout group">
-  <div class="row-layout group_1">
-    <div class="column-layout group_2">
-      <div class="column-layout group_3">
+<div class="row-layout editor-outer">
+  <div class="row-layout editor-card">
+
+    <!-- ===== LEFT PANE: Configuration ===== -->
+    <div class="column-layout config-pane">
+      <div class="column-layout config-inner">
         <h6 class="content">
           Remix Theme
         </h6>
+
         <div class="column-layout configuration-content">
+
+          <!-- ===== Options Section ===== -->
           <div class="column-layout options">
-            <div class="column-layout group_4">
-              <p class="ig-typography__body-2 text">
-                Base theme
-              </p>
-              <igx-buttongroup class="button-group">
-                <button [selected]="true" igxButton>
-                  Material
-                </button>
-                <button igxButton>
-                  Fluent
-                </button>
-                <button igxButton>
-                  Bootstrap
-                </button>
-                <button igxButton>
-                  Indigo
-                </button>
-              </igx-buttongroup>
-            </div>
-            <div class="column-layout group_4">
-              <p class="ig-typography__body-2 text">
-                Mode
-              </p>
-              <igx-buttongroup class="button-group_1">
-                <button [selected]="true" igxButton>
-                  <igx-icon>
-                    light_mode
-                  </igx-icon>
+       <!-- Mode -->
+            <div class="column-layout field-group">
+              <p class="ig-typography__body-2 text">Mode</p>
+              <igx-buttongroup class="button-group-mode">
+                <button igxButton [selected]="state().mode === 'light'" (click)="setMode('light')">
+                  <igx-icon>light_mode</igx-icon>
                   <span>Light</span>
                 </button>
-                <button igxButton>
-                  <igx-icon>
-                    dark_mode
-                  </igx-icon>
+                <button igxButton [selected]="state().mode === 'dark'" (click)="setMode('dark')">
+                  <igx-icon>dark_mode</igx-icon>
                   <span>Dark</span>
                 </button>
               </igx-buttongroup>
             </div>
-            <div class="row-layout group_5">
-              <div class="column-layout group_4">
-                <p class="ig-typography__body-2 text_1">
-                  Size
-                </p>
+
+            <!-- Base Theme -->
+            <div class="column-layout field-group">
+              <p class="ig-typography__body-2 text">Base theme</p>
+              <igx-buttongroup class="button-group">
+                <button igxButton [selected]="state().baseTheme === 'material'" (click)="setBaseTheme('material')">Material</button>
+                <button igxButton [selected]="state().baseTheme === 'fluent'"   (click)="setBaseTheme('fluent')">Fluent</button>
+                <button igxButton [selected]="state().baseTheme === 'bootstrap'"(click)="setBaseTheme('bootstrap')">Bootstrap</button>
+                <button igxButton [selected]="state().baseTheme === 'indigo'"   (click)="setBaseTheme('indigo')">Indigo</button>
+              </igx-buttongroup>
+            </div>
+
+            <!-- Size / Radius / Shadow -->
+            <div class="row-layout controls-row">
+
+              <div class="column-layout field-group">
+                <div class="label-with-reset">
+                  <p class="ig-typography__body-2 text_1">Size</p>
+                  <button igxIconButton="flat" class="reset-btn"
+                          [class.is-changed]="changedKeys().has('size')"
+                          (click)="resetOption('size')" title="Reset to default">
+                    <igx-icon>restart_alt</igx-icon>
+                  </button>
+                </div>
                 <igx-buttongroup class="user-input">
-                  <button igxButton>
-                    Small
-                  </button>
-                  <button [selected]="true" igxButton>
-                    Medium
-                  </button>
-                  <button igxButton>
-                    Large
-                  </button>
+                  <button igxButton [selected]="state().size === 'small'"  (click)="setSize('small')">Small</button>
+                  <button igxButton [selected]="state().size === 'medium'" (click)="setSize('medium')">Medium</button>
+                  <button igxButton [selected]="state().size === 'large'"  (click)="setSize('large')">Large</button>
                 </igx-buttongroup>
               </div>
-              <div class="column-layout group_4">
-                <p class="ig-typography__body-2 text_1">
-                  Radius
-                </p>
-                <igx-buttongroup class="user-input">
-                  <button [selected]="true" igxButton>
-                    <igx-icon>square</igx-icon>
+
+              <div class="column-layout field-group">
+                <div class="label-with-reset">
+                  <p class="ig-typography__body-2 text_1">Radius</p>
+                  <button igxIconButton="flat" class="reset-btn"
+                          [class.is-changed]="changedKeys().has('radius')"
+                          (click)="resetOption('radius')" title="Reset to default">
+                    <igx-icon>restart_alt</igx-icon>
                   </button>
-                  <button igxButton>
+                </div>
+                <igx-buttongroup class="user-input">
+                  <button igxButton [selected]="state().radius === 'square'"  (click)="setRadius('square')">
+                    <igx-icon>crop_square</igx-icon>
+                  </button>
+                  <button igxButton [selected]="state().radius === 'rounded'" (click)="setRadius('rounded')">
                     <igx-icon>rounded_corner</igx-icon>
                   </button>
-                  <button igxButton>
+                  <button igxButton [selected]="state().radius === 'circle'"  (click)="setRadius('circle')">
                     <igx-icon>circle</igx-icon>
                   </button>
                 </igx-buttongroup>
               </div>
-              <div class="column-layout group_4">
-                <p class="ig-typography__body-2 text_1">
-                  Shadow
-                </p>
+
+              <div class="column-layout field-group">
+                <div class="label-with-reset">
+                  <p class="ig-typography__body-2 text_1">Shadow</p>
+                  <button igxIconButton="flat" class="reset-btn"
+                          [class.is-changed]="changedKeys().has('shadow')"
+                          (click)="resetOption('shadow')" title="Reset to default">
+                    <igx-icon>restart_alt</igx-icon>
+                  </button>
+                </div>
                 <igx-buttongroup class="user-input">
-                  <button [selected]="true" igxButton>
-                    Elevated
-                  </button>
-                  <button igxButton>
-                    Flat
-                  </button>
+                  <button igxButton [selected]="state().shadow === 'elevated'" (click)="setShadow('elevated')">Elevated</button>
+                  <button igxButton [selected]="state().shadow === 'flat'"     (click)="setShadow('flat')">Flat</button>
                 </igx-buttongroup>
               </div>
+
             </div>
-            <div class="column-layout group_6">
-              <p class="ig-typography__body-2 text">
-                Base font
-              </p>
-              <igx-simple-combo [data]="countryNamesDropdownCountries" placeholder="Tittilium Web" displayKey="name" class="single-select-combo"></igx-simple-combo>
+
+            <!-- Font -->
+            <div class="column-layout font-group">
+              <div class="label-with-reset">
+                <p class="ig-typography__body-2 text">Base font</p>
+                <button igxIconButton="flat" class="reset-btn"
+                        [class.is-changed]="changedKeys().has('font')"
+                        (click)="resetOption('font')" title="Reset to default">
+                  <igx-icon>restart_alt</igx-icon>
+                </button>
+              </div>
+              <igx-simple-combo
+                [data]="visibleFonts"
+                [disableFiltering]="true"
+                [displayKey]="'family'"
+                [valueKey]="'family'"
+                [ngModel]="state().font"
+                (searchInputUpdate)="onFontSearch($any($event))"
+                (selectionChanging)="onFontSelect($any($event))"
+                class="single-select-combo">
+                <ng-template igxComboItem let-item>
+                  <span class="font-preview-item" [style.font-family]="item.family">{{ item.family }}</span>
+                </ng-template>
+              </igx-simple-combo>
             </div>
-          </div>
+
+          </div><!-- /options -->
+
+          <!-- ===== Palette Section ===== -->
           <div class="column-layout palette">
-            <div class="column-layout group_7">
-              <div class="column-layout group_8">
-                <p class="ig-typography__body-2 text_1">
-                  Primary
-                </p>
-                <div class="row-layout group_9">
-                  <igx-input-group type="box" class="input">
+
+            <div class="column-layout primary-secondary-section">
+
+              <!-- Primary -->
+              <div class="column-layout color-field">
+                <div class="label-with-reset">
+                  <p class="ig-typography__body-2 text_1">Primary</p>
+                  <button igxIconButton="flat" class="reset-btn"
+                          [class.is-changed]="changedKeys().has('primary')"
+                          (click)="resetColor('primary')" title="Reset to default">
+                    <igx-icon>restart_alt</igx-icon>
+                  </button>
+                </div>
+                <div class="row-layout color-input-row">
+                  <igx-input-group type="box" class="input" (click)="openColorPicker(primaryPicker)">
                     <igx-prefix>
-                      <igx-icon class="icon">
-                        square
-                      </igx-icon>
+                      <igx-icon class="color-swatch-icon" [style.color]="state().primary">square</igx-icon>
                     </igx-prefix>
-                    <input type="text" [(ngModel)]="value" igxInput />
+                    <input type="text"
+                           [value]="state().primary"
+                           (change)="onColorChange('primary', $any($event.target).value)"
+                           igxInput />
                   </igx-input-group>
-                  <div class="row-layout palette">
-                    <div class="row-layout group_10"></div>
-                    <div class="row-layout group_11"></div>
-                    <div class="row-layout group_12"></div>
-                    <div class="row-layout group_13"></div>
-                    <div class="row-layout group_14"></div>
-                    <div class="row-layout group_15"></div>
-                    <div class="row-layout group_16"></div>
-                    <div class="row-layout group_17"></div>
-                    <div class="row-layout group_18"></div>
-                    <div class="row-layout group_19"></div>
+                  <input #primaryPicker type="color"
+                         [value]="state().primary"
+                         (input)="onColorChange('primary', $any($event.target).value)"
+                         class="hidden-color-picker" />
+                  <!-- Palette swatches -->
+                  <div class="row-layout palette-swatches">
+                    @for (shade of primaryShades(); track shade.shade) {
+                      <div class="palette-swatch"
+                           [class.is-500]="shade.shade === '500'"
+                           [style.background-color]="shade.hex">
+                        <span class="swatch-label" [style.color]="shade.contrastColor">{{ shade.shade }}</span>
+                      </div>
+                    }
                   </div>
                 </div>
               </div>
-              <div class="column-layout group_8">
-                <p class="ig-typography__body-2 text_1">
-                  Secondary
-                </p>
-                <div class="row-layout group_9">
-                  <igx-input-group type="box" class="input">
+
+              <!-- Secondary -->
+              <div class="column-layout color-field">
+                <div class="label-with-reset">
+                  <p class="ig-typography__body-2 text_1">Secondary</p>
+                  <button igxIconButton="flat" class="reset-btn"
+                          [class.is-changed]="changedKeys().has('secondary')"
+                          (click)="resetColor('secondary')" title="Reset to default">
+                    <igx-icon>restart_alt</igx-icon>
+                  </button>
+                </div>
+                <div class="row-layout color-input-row">
+                  <igx-input-group type="box" class="input" (click)="openColorPicker(secondaryPicker)">
                     <igx-prefix>
-                      <igx-icon class="icon_1">
-                        square
-                      </igx-icon>
+                      <igx-icon class="color-swatch-icon" [style.color]="state().secondary">square</igx-icon>
                     </igx-prefix>
-                    <input type="text" [(ngModel)]="value1" igxInput />
+                    <input type="text"
+                           [value]="state().secondary"
+                           (change)="onColorChange('secondary', $any($event.target).value)"
+                           igxInput />
                   </igx-input-group>
-                  <div class="row-layout palette">
-                    <div class="row-layout group_10"></div>
-                    <div class="row-layout group_11"></div>
-                    <div class="row-layout group_12"></div>
-                    <div class="row-layout group_13"></div>
-                    <div class="row-layout group_14"></div>
-                    <div class="row-layout group_15"></div>
-                    <div class="row-layout group_16"></div>
-                    <div class="row-layout group_17"></div>
-                    <div class="row-layout group_18"></div>
-                    <div class="row-layout group_19"></div>
+                  <input #secondaryPicker type="color"
+                         [value]="state().secondary"
+                         (input)="onColorChange('secondary', $any($event.target).value)"
+                         class="hidden-color-picker" />
+                  <div class="row-layout palette-swatches">
+                    @for (shade of secondaryShades(); track shade.shade) {
+                      <div class="palette-swatch"
+                           [class.is-500]="shade.shade === '500'"
+                           [style.background-color]="shade.hex">
+                        <span class="swatch-label" [style.color]="shade.contrastColor">{{ shade.shade }}</span>
+                      </div>
+                    }
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="group_20">
-              <div class="column-layout group_21">
-                <p class="ig-typography__body-2 text_1">
-                  Success
-                </p>
-                <igx-input-group type="box" class="input_1">
-                  <igx-prefix>
-                    <igx-icon class="icon_2">
-                      square
-                    </igx-icon>
-                  </igx-prefix>
-                  <input type="text" [(ngModel)]="value2" igxInput />
-                </igx-input-group>
+
+              <!-- Gray -->
+              <div class="column-layout color-field">
+                <div class="label-with-reset">
+                  <p class="ig-typography__body-2 text_1">Gray</p>
+                  <button igxIconButton="flat" class="reset-btn"
+                          [class.is-changed]="changedKeys().has('gray')"
+                          (click)="resetColor('gray')" title="Reset to default">
+                    <igx-icon>restart_alt</igx-icon>
+                  </button>
+                </div>
+                <div class="row-layout color-input-row">
+                  <igx-input-group type="box" class="input" (click)="openColorPicker(grayPicker)">
+                    <igx-prefix>
+                      <igx-icon class="color-swatch-icon" [style.color]="state().gray">square</igx-icon>
+                    </igx-prefix>
+                    <input type="text"
+                           [value]="state().gray"
+                           (change)="onColorChange('gray', $any($event.target).value)"
+                           igxInput />
+                  </igx-input-group>
+                  <input #grayPicker type="color"
+                         [value]="state().gray"
+                         (input)="onColorChange('gray', $any($event.target).value)"
+                         class="hidden-color-picker" />
+                  <div class="row-layout palette-swatches">
+                    @for (shade of grayShades(); track shade.shade) {
+                      <div class="palette-swatch"
+                           [class.is-500]="shade.shade === '500'"
+                           [style.background-color]="shade.hex">
+                        <span class="swatch-label" [style.color]="shade.contrastColor">{{ shade.shade }}</span>
+                      </div>
+                    }
+                  </div>
+                </div>
               </div>
-              <div class="column-layout group_21">
-                <p class="ig-typography__body-2 text_1">
-                  Warn
-                </p>
-                <igx-input-group type="box" class="input_1">
+
+            </div><!-- /primary-secondary-section -->
+
+            <!-- Semantic colors grid -->
+            <div class="semantic-colors-grid">
+
+              <!-- Success -->
+              <div class="column-layout semantic-color-field">
+                <div class="label-with-reset">
+                  <p class="ig-typography__body-2 text_1">Success</p>
+                  <button igxIconButton="flat" class="reset-btn"
+                          [class.is-changed]="changedKeys().has('success')"
+                          (click)="resetColor('success')" title="Reset to default">
+                    <igx-icon>restart_alt</igx-icon>
+                  </button>
+                </div>
+                <igx-input-group type="box" class="color-input-small" (click)="openColorPicker(successPicker)">
                   <igx-prefix>
-                    <igx-icon class="icon_3">
-                      square
-                    </igx-icon>
+                    <igx-icon class="color-swatch-icon" [style.color]="state().success">square</igx-icon>
                   </igx-prefix>
-                  <input type="text" [(ngModel)]="value3" igxInput />
+                  <input type="text"
+                         [value]="state().success"
+                         (change)="onColorChange('success', $any($event.target).value)"
+                         igxInput />
                 </igx-input-group>
+                <input #successPicker type="color"
+                       [value]="state().success"
+                       (input)="onColorChange('success', $any($event.target).value)"
+                       class="hidden-color-picker" />
               </div>
-              <div class="column-layout group_21">
-                <p class="ig-typography__body-2 text_1">
-                  Error
-                </p>
-                <igx-input-group type="box" class="input_1">
+
+              <!-- Warn -->
+              <div class="column-layout semantic-color-field">
+                <div class="label-with-reset">
+                  <p class="ig-typography__body-2 text_1">Warn</p>
+                  <button igxIconButton="flat" class="reset-btn"
+                          [class.is-changed]="changedKeys().has('warn')"
+                          (click)="resetColor('warn')" title="Reset to default">
+                    <igx-icon>restart_alt</igx-icon>
+                  </button>
+                </div>
+                <igx-input-group type="box" class="color-input-small" (click)="openColorPicker(warnPicker)">
                   <igx-prefix>
-                    <igx-icon class="icon_4">
-                      square
-                    </igx-icon>
+                    <igx-icon class="color-swatch-icon" [style.color]="state().warn">square</igx-icon>
                   </igx-prefix>
-                  <input type="text" [(ngModel)]="value4" igxInput />
+                  <input type="text"
+                         [value]="state().warn"
+                         (change)="onColorChange('warn', $any($event.target).value)"
+                         igxInput />
                 </igx-input-group>
+                <input #warnPicker type="color"
+                       [value]="state().warn"
+                       (input)="onColorChange('warn', $any($event.target).value)"
+                       class="hidden-color-picker" />
               </div>
-              <div class="column-layout group_21">
-                <p class="ig-typography__body-2 text_1">
-                  Info
-                </p>
-                <igx-input-group type="box" class="input_1">
+
+              <!-- Error -->
+              <div class="column-layout semantic-color-field">
+                <div class="label-with-reset">
+                  <p class="ig-typography__body-2 text_1">Error</p>
+                  <button igxIconButton="flat" class="reset-btn"
+                          [class.is-changed]="changedKeys().has('error')"
+                          (click)="resetColor('error')" title="Reset to default">
+                    <igx-icon>restart_alt</igx-icon>
+                  </button>
+                </div>
+                <igx-input-group type="box" class="color-input-small" (click)="openColorPicker(errorPicker)">
                   <igx-prefix>
-                    <igx-icon class="icon_5">
-                      square
-                    </igx-icon>
+                    <igx-icon class="color-swatch-icon" [style.color]="state().error">square</igx-icon>
                   </igx-prefix>
-                  <input type="text" [(ngModel)]="value5" igxInput />
+                  <input type="text"
+                         [value]="state().error"
+                         (change)="onColorChange('error', $any($event.target).value)"
+                         igxInput />
                 </igx-input-group>
+                <input #errorPicker type="color"
+                       [value]="state().error"
+                       (input)="onColorChange('error', $any($event.target).value)"
+                       class="hidden-color-picker" />
               </div>
-              <div class="column-layout group_21">
-                <p class="ig-typography__body-2 text_1">
-                  Surface
-                </p>
-                <igx-input-group type="box" class="input_1">
+
+              <!-- Info -->
+              <div class="column-layout semantic-color-field">
+                <div class="label-with-reset">
+                  <p class="ig-typography__body-2 text_1">Info</p>
+                  <button igxIconButton="flat" class="reset-btn"
+                          [class.is-changed]="changedKeys().has('info')"
+                          (click)="resetColor('info')" title="Reset to default">
+                    <igx-icon>restart_alt</igx-icon>
+                  </button>
+                </div>
+                <igx-input-group type="box" class="color-input-small" (click)="openColorPicker(infoPicker)">
                   <igx-prefix>
-                    <igx-icon class="icon_6">
-                      square
-                    </igx-icon>
+                    <igx-icon class="color-swatch-icon" [style.color]="state().info">square</igx-icon>
                   </igx-prefix>
-                  <input type="text" [(ngModel)]="value6" igxInput />
+                  <input type="text"
+                         [value]="state().info"
+                         (change)="onColorChange('info', $any($event.target).value)"
+                         igxInput />
                 </igx-input-group>
+                <input #infoPicker type="color"
+                       [value]="state().info"
+                       (input)="onColorChange('info', $any($event.target).value)"
+                       class="hidden-color-picker" />
               </div>
-            </div>
-          </div>
-        </div>
+
+              <!-- Surface -->
+              <div class="column-layout semantic-color-field">
+                <div class="label-with-reset">
+                  <p class="ig-typography__body-2 text_1">Surface</p>
+                  <button igxIconButton="flat" class="reset-btn"
+                          [class.is-changed]="changedKeys().has('surface')"
+                          (click)="resetColor('surface')" title="Reset to default">
+                    <igx-icon>restart_alt</igx-icon>
+                  </button>
+                </div>
+                <igx-input-group type="box" class="color-input-small" (click)="openColorPicker(surfacePicker)">
+                  <igx-prefix>
+                    <igx-icon class="color-swatch-icon" [style.color]="state().surface">square</igx-icon>
+                  </igx-prefix>
+                  <input type="text"
+                         [value]="state().surface"
+                         (change)="onColorChange('surface', $any($event.target).value)"
+                         igxInput />
+                </igx-input-group>
+                <input #surfacePicker type="color"
+                       [value]="state().surface"
+                       (input)="onColorChange('surface', $any($event.target).value)"
+                       class="hidden-color-picker" />
+              </div>
+
+            </div><!-- /semantic-colors-grid -->
+
+          </div><!-- /palette -->
+
+        </div><!-- /configuration-content -->
       </div>
+
+      <!-- Footer -->
       <div class="row-layout footer">
-        <button igxButton="flat" type="button" class="button">
+        <button igxButton="flat" type="button" class="button" (click)="resetAll()">
           Reset
         </button>
-        <button igxButton="contained" type="button" class="button">
+        <button igxButton="contained" type="button" class="button" (click)="downloadTheme()">
           Download theme
         </button>
       </div>
-    </div>
-    <div class="column-layout group_22">
-      <div class="row-layout group_23">
-        <p class="ig-typography__body-2 content">
-          Preview
-        </p>
-        <p class="ig-typography__body-2 content">
-          (Material)
-        </p>
+
+    </div><!-- /left pane -->
+
+    <!-- ===== RIGHT PANE: Preview ===== -->
+    <div #previewContainer
+         class="column-layout preview-pane"
+         [ngClass]="previewThemeClass()">
+
+      <div class="row-layout preview-header">
+        <p class="ig-typography__body-2 content">Preview</p>
+        <p class="ig-typography__body-2 content theme-label">({{ themeLabel() }})</p>
       </div>
-      <div class="column-layout group_24">
+
+      <div class="column-layout preview-content">
+
         <igx-card [elevated]="true" class="card">
           <igx-card-media height="200px">
             <img src="/assets/abstract-black-and-white-image-259fda1eaf46.png" alt="" class="image" />
           </igx-card-media>
           <igx-card-header>
-            <h3 igxCardHeaderTitle>
-              Card Title
-            </h3>
-            <h5 igxCardHeaderSubtitle>
-              Card subtitle
-            </h5>
+            <h3 igxCardHeaderTitle>Card Title</h3>
+            <h5 igxCardHeaderSubtitle>Card subtitle</h5>
           </igx-card-header>
           <igx-card-content>
             <p class="ig-typography__body-2 content">
@@ -265,56 +414,90 @@
           <igx-card-actions>
             <ng-container igxStart>
               <button igxButton="contained" type="button" class="button_1">
-                <igx-icon>
-                  add
-                </igx-icon>
+                <igx-icon>add</igx-icon>
                 <span>Add</span>
               </button>
               <button igxButton="outlined" type="button" class="button_1">
-                <igx-icon>
-                  ios_share
-                </igx-icon>
+                <igx-icon>ios_share</igx-icon>
                 <span>Share</span>
               </button>
             </ng-container>
             <ng-container igxEnd>
               <button igxIconButton="flat">
-                <igx-icon>
-                  content_copy
-                </igx-icon>
+                <igx-icon>content_copy</igx-icon>
               </button>
             </ng-container>
           </igx-card-actions>
         </igx-card>
-        <div class="column-layout group_25">
-          <igx-input-group type="box" class="input_2">
-            <input type="email" [(ngModel)]="value7" placeholder="Type here" pattern="^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$" igxInput #igxInput />
+
+        <div class="column-layout preview-form">
+          <igx-input-group [type]="previewInputType()" [theme]="previewInputTheme()" class="input-preview">
+            <input type="email"
+                   [(ngModel)]="previewEmail"
+                   placeholder="Type here"
+                   pattern="^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"
+                   igxInput
+                   #emailInput />
             <label igxLabel>Email</label>
-            @if (igxInput.validity.patternMismatch) {
+            @if (emailInput.validity.patternMismatch) {
               <igx-hint>Only email address allowed</igx-hint>
             }
           </igx-input-group>
-          <igx-simple-combo [data]="countryNamesDropdownCountries" placeholder="Select" displayKey="name" class="user-input">
+
+          <igx-simple-combo #previewCombo
+            [data]="previewCountries"
+            placeholder="Select"
+            displayKey="name"
+            class="user-input">
             <label igxLabel>Country</label>
           </igx-simple-combo>
-          <igx-date-picker type="border" class="date-picker">
+
+          <igx-date-picker #previewDatePicker [type]="previewInputType()" class="date-picker">
             <label igxLabel>Date</label>
           </igx-date-picker>
-          <div class="row-layout group_26">
-            <igx-switch [(ngModel)]="checked" class="user-input_2">
-              Switch
-            </igx-switch>
-            <igx-checkbox labelPosition="after" [(ngModel)]="checked1" class="user-input_2">
-              Checkbox
-            </igx-checkbox>
-            <igx-radio-group [(ngModel)]="value8" class="user-input_2">
-              <igx-radio [value]="1">
-                Radio item
-              </igx-radio>
+
+          <div class="row-layout preview-toggles">
+            <igx-switch [(ngModel)]="previewChecked" class="user-input_2">Switch</igx-switch>
+            <igx-checkbox labelPosition="after" [(ngModel)]="previewChecked1" class="user-input_2">Checkbox</igx-checkbox>
+            <igx-radio-group [(ngModel)]="previewRadioValue" class="user-input_2">
+              <igx-radio [value]="1">Radio item</igx-radio>
             </igx-radio-group>
           </div>
         </div>
-      </div>
-    </div>
+
+        <igx-accordion class="preview-accordion" [ngClass]="accordionSizeClass()" [singleBranchExpand]="true">
+
+          <igx-expansion-panel>
+            <igx-expansion-panel-header iconPosition="right">
+              <igx-expansion-panel-title><span [class]="accordionTitleClass()">General Settings</span></igx-expansion-panel-title>
+            </igx-expansion-panel-header>
+            <igx-expansion-panel-body>
+              <p class="ig-typography__body-2 content">Adjust global settings that apply across the application.</p>
+            </igx-expansion-panel-body>
+          </igx-expansion-panel>
+
+          <igx-expansion-panel>
+            <igx-expansion-panel-header iconPosition="right">
+              <igx-expansion-panel-title><span [class]="accordionTitleClass()">Notifications</span></igx-expansion-panel-title>
+            </igx-expansion-panel-header>
+            <igx-expansion-panel-body>
+              <p class="ig-typography__body-2 content">Choose how and when you receive notifications.</p>
+            </igx-expansion-panel-body>
+          </igx-expansion-panel>
+
+          <igx-expansion-panel>
+            <igx-expansion-panel-header iconPosition="right">
+              <igx-expansion-panel-title><span [class]="accordionTitleClass()">Privacy &amp; Security</span></igx-expansion-panel-title>
+            </igx-expansion-panel-header>
+            <igx-expansion-panel-body>
+              <p class="ig-typography__body-2 content">Review your privacy settings and manage security options.</p>
+            </igx-expansion-panel-body>
+          </igx-expansion-panel>
+
+        </igx-accordion>
+
+      </div><!-- /preview-content -->
+    </div><!-- /right pane -->
+
   </div>
 </div>

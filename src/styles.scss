@@ -9,6 +9,99 @@
 @include typography($font-family: "Open Sans", $type-scale: $fluent-type-scale);
 @include theme($palette: $light-fluent-word-palette, $schema: $light-fluent-schema);
 
+// Dark mode: applies to entire app (Fluent Dark)
+:root.dark-mode {
+  @include theme($palette: $dark-fluent-word-palette, $schema: $dark-fluent-schema);
+}
+
+// Preview scope theme classes — toggled on the preview container.
+// typography() scopes the correct type-scale CSS vars to the preview pane.
+// --ig-font-family is then overridden at runtime by applyPreviewVars() with the user's chosen font.
+//
+// @include theme() in a non-root selector emits palette vars but not all component schema vars.
+// The helper mixin below explicitly re-emits tokens for components whose structure (shape, size,
+// indicator style) differs meaningfully across design systems.
+@mixin preview-control-tokens($schema) {
+  igx-switch    { @include tokens(switch-theme($schema: $schema)); }
+  igx-checkbox  { @include tokens(checkbox-theme($schema: $schema)); }
+  igx-radio     { @include tokens(radio-theme($schema: $schema)); }
+}
+
+.preview-material-light {
+  @include typography($font-family: "Open Sans", $type-scale: $material-type-scale);
+  @include theme($palette: $light-material-palette, $schema: $light-material-schema);
+  @include preview-control-tokens($light-material-schema);
+}
+.preview-material-dark {
+  @include typography($font-family: "Open Sans", $type-scale: $material-type-scale);
+  @include theme($palette: $dark-material-palette, $schema: $light-material-schema);
+  @include preview-control-tokens($light-material-schema);
+}
+.preview-fluent-light {
+  @include typography($font-family: "Open Sans", $type-scale: $fluent-type-scale);
+  @include theme($palette: $light-fluent-word-palette, $schema: $light-fluent-schema);
+  @include preview-control-tokens($light-fluent-schema);
+}
+.preview-fluent-dark {
+  @include typography($font-family: "Open Sans", $type-scale: $fluent-type-scale);
+  @include theme($palette: $dark-fluent-word-palette, $schema: $light-fluent-schema);
+  @include preview-control-tokens($light-fluent-schema);
+}
+.preview-bootstrap-light {
+  @include typography($font-family: "Open Sans", $type-scale: $bootstrap-type-scale);
+  @include theme($palette: $light-bootstrap-palette, $schema: $light-bootstrap-schema);
+  @include preview-control-tokens($light-bootstrap-schema);
+}
+.preview-bootstrap-dark {
+  @include typography($font-family: "Open Sans", $type-scale: $bootstrap-type-scale);
+  @include theme($palette: $dark-bootstrap-palette, $schema: $light-bootstrap-schema);
+  @include preview-control-tokens($light-bootstrap-schema);
+}
+.preview-indigo-light {
+  @include typography($font-family: "Open Sans", $type-scale: $indigo-type-scale);
+  @include theme($palette: $light-indigo-palette, $schema: $light-indigo-schema);
+  @include preview-control-tokens($light-indigo-schema);
+}
+.preview-indigo-dark {
+  @include typography($font-family: "Open Sans", $type-scale: $indigo-type-scale);
+  @include theme($palette: $dark-indigo-palette, $schema: $light-indigo-schema);
+  @include preview-control-tokens($light-indigo-schema);
+}
+
+// ──────────────────────────────────────────────────────────────────────────
+// Expansion panel size overrides — scoped to the preview accordion via
+// .preview-accordion--{size} class, driven by accordionSizeClass() signal.
+// Targets Ignite UI's inner elements: .igx-expansion-panel__header-inner
+// and .igx-expansion-panel__body (where actual padding is applied).
+// ──────────────────────────────────────────────────────────────────────────
+
+.preview-accordion--large {
+  .igx-expansion-panel__header-inner {
+    padding: 16px 24px;
+  }
+  .igx-expansion-panel__body {
+    padding: 16px 24px;
+  }
+}
+
+.preview-accordion--medium {
+  .igx-expansion-panel__header-inner {
+    padding: 12px 16px;
+  }
+  .igx-expansion-panel__body {
+    padding: 12px 16px;
+  }
+}
+
+.preview-accordion--small {
+  .igx-expansion-panel__header-inner {
+    padding: 8px 12px;
+  }
+  .igx-expansion-panel__body {
+    padding: 8px 12px;
+  }
+}
+
 body {
   background: var(--ig-surface-500);
   color: var(--ig-surface-500-contrast);
